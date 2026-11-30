@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Couvertures BD</title>
+  <meta name="turbo-prefetch" content="false">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.23/dist/turbo.es2017-esm.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><a href="/">Couvertures BD</a></h1>
+      <span><strong><%= @albums.size %></strong> albums sans couverture</span>
+    </div>
+  </header>
+  <%= yield %>
+</body>
+</html>

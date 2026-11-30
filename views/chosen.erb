@@ -1,0 +1,7 @@
+<turbo-stream action="remove" target="album-<%= h params['id'] %>"></turbo-stream>
+<turbo-stream action="update" target="covers">
+  <template>
+    <p class="message"><%= h @message %></p>
+    <p class="status">Choisis l'album suivant.</p>
+  </template>
+</turbo-stream>

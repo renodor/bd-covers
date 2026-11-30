@@ -1,0 +1,29 @@
+<turbo-frame id="covers">
+  <% if @editions.empty? %>
+    <p class="status">
+      Aucune couverture trouvée pour « <%= h @album[:title] %> ».
+      Vérifie le titre sur <a href="<%= h @album[:url] %>" target="_blank">la page Notion</a>.
+    </p>
+  <% else %>
+    <% plural = 's' if @editions.size > 1 %>
+    <p class="status"><%= @editions.size %> couverture<%= plural %> possible<%= plural %> pour « <%= h @album[:title] %> », clique sur la bonne.</p>
+    <div class="grid">
+      <% @editions.each do |edition| %>
+        <form method="post" action="/albums/<%= h @album[:id] %>/cover">
+          <input type="hidden" name="title" value="<%= h @album[:title] %>">
+          <input type="hidden" name="image_url" value="<%= h edition[:image_url] %>">
+          <input type="hidden" name="isbn13" value="<%= h edition[:isbn13] %>">
+          <% if edition[:year] %><input type="hidden" name="year" value="<%= h edition[:year] %>"><% end %>
+          <button type="submit" class="card">
+            <img src="<%= h edition[:image_url] %>" alt="">
+            <span class="meta">
+              <b><%= h edition[:title] %><%= " · tome #{edition[:tome]}" if edition[:tome] %></b>
+              <%= h edition[:authors] %><br>
+              <%= h(edition[:year] || '?') %> · <%= h edition[:isbn13] %>
+            </span>
+          </button>
+        </form>
+      <% end %>
+    </div>
+  <% end %>
+</turbo-frame>

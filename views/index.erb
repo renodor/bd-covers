@@ -1,0 +1,18 @@
+<main class="container">
+  <ul id="albums">
+    <% @albums.each do |album| %>
+      <li id="album-<%= h album[:id] %>">
+        <a href="/albums/<%= h album[:id] %>" data-turbo-frame="covers">
+          <div class="title"><%= h album[:title] %></div>
+          <div class="authors"><%= h album[:authors].join(', ') %></div>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+
+  <section id="pane">
+    <turbo-frame id="covers">
+      <p class="status"><%= @albums.empty? ? 'Tous les albums ont une couverture.' : 'Choisis un album à gauche.' %></p>
+    </turbo-frame>
+  </section>
+</main>
